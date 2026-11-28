@@ -86,7 +86,9 @@ $$
 $$
 \begin{lgathered}
 \theta_1=\theta_r\\
+\theta_1=\arccos(\frac{|\vec k\cdot\hat n|}{\|\vec k\|})\\
 n_{1}\sin(\theta_{1})=n_{2}\sin(\theta_{2})\\
+\theta_{c}=\arcsin(\frac{n_{2}}{n_{1}})\\
 f_1=f_r=f_2\\
 \frac{\lambda_2}{\lambda_1}=\frac{n_2}{n_1}
 \end{lgathered}
@@ -100,13 +102,7 @@ $$
 ### normal wave interface formula
 $$
 \begin{lgathered}
-\mu_1=\mu_2\\
-\epsilon_1\ne\epsilon_2\\
-E_2=E_1+E_r\\
-n_1(E_1-E_r)=n_2E_2\\
-\vec E_1(\vec r,t)=E_1\cos(\omega t-\vec k_1\cdot\vec r)\hat e_1\\
-\vec E_r(\vec r,t)=E_r\cos(\omega t+\vec k_r\cdot\vec r)\hat e_r\\
-\vec E_2(\vec r,t)=E_2\cos(\omega t-\vec k_2\cdot\vec r)\hat e_2\\
+E_2=E_1+E_r
 \end{lgathered}
 $$
 
@@ -223,12 +219,6 @@ $$
 ### general wave interface formula
 $$
 \begin{lgathered}
-\mu_1=\mu_2\\
-\epsilon_1\ne\epsilon_2\\
-n_1\sin\theta_1=n_2\sin\theta_2\\
-\vec E_1(\vec r,t)=E_1\cos(\omega t-\vec k_1\cdot\vec r)\hat e_1\\
-\vec E_r(\vec r,t)=E_r\cos(\omega t+\vec k_1\cdot\vec r)\hat e_r\\
-\vec E_2(\vec r,t)=E_2\cos(\omega t-\vec k_2\cdot\vec r)\hat e_2\\
 \alpha=\frac{\cos\theta_2}{\cos\theta_1}\\
 \beta=\frac{n_2}{n_1}
 \end{lgathered}
@@ -243,7 +233,7 @@ $$
 $$
 \begin{lgathered}
 \vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{E_r}{E_1}=\frac{1-\alpha\beta}{1+\alpha\beta}\\
-\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{E_r}{E_1}=\frac{\alpha-\beta}{\alpha+\beta}
+\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{E_r}{E_1}=\frac{\beta-\alpha}{\beta+\alpha}
 \end{lgathered}
 $$
 
@@ -268,8 +258,8 @@ $$
 ### general reflectance formula
 $$
 \begin{lgathered}
-\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{P_r}{P_1}=(\frac{1-\alpha\beta}{1+\alpha\beta})^2\\
-\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{P_r}{P_1}=(\frac{\alpha-\beta}{\alpha+\beta})^2
+\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{1-\alpha\beta}{1+\alpha\beta})^2\\
+\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{\alpha-\beta}{\alpha+\beta})^2
 \end{lgathered}
 $$
 
@@ -281,21 +271,8 @@ $$
 ### general transmittance formula
 $$
 \begin{lgathered}
-\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{P_2}{P_1}=\frac{4\alpha\beta}{(1+\alpha\beta)^2}\\
-\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{P_2}{P_1}=\frac{4\alpha\beta}{(\alpha+\beta)^2}
-\end{lgathered}
-$$
-
----
-### conservation of energy
-- normal transmittance addition with normal reflectance equal 1
-
----
-### conservation of energy formula
-$$
-\begin{lgathered}
-\frac{E_2}{E_1}-\frac{E_r}{E_1}=1\\
-\frac{P_2}{P_1}+\frac{P_r}{P_1}=1
+\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(1+\alpha\beta)^2}\\
+\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(\alpha+\beta)^2}
 \end{lgathered}
 $$
 

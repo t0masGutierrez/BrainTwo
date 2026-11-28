@@ -111,7 +111,7 @@ $$
 
 ---
 ### total internal reflection
-- angular incidence above critical angle where there exists zero refraction
+- angular incidence where light undergoes zero refraction
 ![[4 Physics/Images/critical angle.png]]
 
 ---
@@ -205,7 +205,7 @@ $$
 
 ---
 ### brewsters law
-- non polar angular incidence where reflection equal full perpendicular polarization and refraction equal partial parallel polarization
+- nonpolar angular incidence where reflection equal full perpendicular polarization and refraction equal partial parallel polarization
 - polar angular incidence where reflection equal zero and refraction equal full parallel polarization
 ![[4 Physics/Images/brewsters law.png]]
 
