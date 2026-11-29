@@ -221,6 +221,8 @@ $$
 ### general wave interface formula
 $$
 \begin{lgathered}
+E=E_s+E_p\\
+\text{unpolarized}\implies I_s=I_p=\frac{1}{2}I\\
 \alpha=\frac{\cos\theta_2}{\cos\theta_1}\\
 \beta=\frac{n_2}{n_1}
 \end{lgathered}
