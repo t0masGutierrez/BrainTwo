@@ -150,7 +150,7 @@ $$
 ### normal transmittance formula
 $$
 \begin{lgathered}
-\frac{P_2}{P_1}=1-\frac{P_r}{P_1}=\frac{4n_1n_2}{(n_1+n_2)^2}\\
+\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4n_1n_2}{(n_1+n_2)^2}\\
 \end{lgathered}
 $$
 
@@ -162,10 +162,9 @@ $$
 ### plane of incidence formula
 $$
 \begin{lgathered}
-(\vec k\times\hat n)\perp\text{span}\set{\vec k,\hat n}\\
-[a,b,c]\times\hat x=[0,c,-b]\\
-[a,b,c]\times\hat y=[-c,0,a]\\
-[a,b,c]\times\hat z=[b,-a,0]
+\mathcal P=\text{span}\set{\vec k,\hat n}\\
+\vec k=\text{wavevector}\\
+\hat n=\text{normal direction}
 \end{lgathered}
 $$
 
@@ -178,8 +177,11 @@ $$
 ### s polarization formula
 $$
 \begin{lgathered}
-\vec E\times(\hat k\times\hat n)=0\\
-\hat s=\frac{\vec k\times\hat n}{\|\vec k\times\hat n\|}
+\vec E\perp\mathcal P\\
+\hat s=\frac{\vec k\times\hat n}{\|\vec k\times\hat n\|}\\
+[a,b,c]\times\hat x=[0,c,-b]\\
+[a,b,c]\times\hat y=[-c,0,a]\\
+[a,b,c]\times\hat z=[b,-a,0]
 \end{lgathered}
 $$
 
@@ -192,7 +194,7 @@ $$
 ### p polarization formula
 $$
 \begin{lgathered}
-\vec E\cdot(\hat k\times\hat n)=0\\
+\vec E\parallel\mathcal P\\
 \hat p=\hat s\times\hat k
 \end{lgathered}
 $$
@@ -232,8 +234,8 @@ $$
 ### general amplitude reflection coefficient formula
 $$
 \begin{lgathered}
-\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{E_r}{E_1}=\frac{1-\alpha\beta}{1+\alpha\beta}\\
-\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{E_r}{E_1}=\frac{\beta-\alpha}{\beta+\alpha}
+\vec E_1\perp\mathcal P\implies\frac{E_r}{E_1}=\frac{1-\alpha\beta}{1+\alpha\beta}\\
+\vec E_1\parallel\mathcal P\implies\frac{E_r}{E_1}=\frac{\beta-\alpha}{\beta+\alpha}
 \end{lgathered}
 $$
 
@@ -245,8 +247,8 @@ $$
 ### general amplitude transmission coefficient formula
 $$
 \begin{lgathered}
-\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{E_2}{E_1}=\frac{2}{1+\alpha\beta}\\
-\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{E_2}{E_1}=\frac{2}{\alpha+\beta}
+\vec E_1\perp\mathcal P\implies\frac{E_2}{E_1}=\frac{2}{1+\alpha\beta}\\
+\vec E_1\parallel\mathcal P\implies\frac{E_2}{E_1}=\frac{2}{\alpha+\beta}
 \end{lgathered}
 $$
 
@@ -258,8 +260,8 @@ $$
 ### general reflectance formula
 $$
 \begin{lgathered}
-\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{1-\alpha\beta}{1+\alpha\beta})^2\\
-\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{\alpha-\beta}{\alpha+\beta})^2
+\vec E_1\perp\mathcal P\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{1-\alpha\beta}{1+\alpha\beta})^2\\
+\vec E_1\parallel\mathcal P\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{\alpha-\beta}{\alpha+\beta})^2
 \end{lgathered}
 $$
 
@@ -271,8 +273,8 @@ $$
 ### general transmittance formula
 $$
 \begin{lgathered}
-\vec E_1\times(\hat k_1\times\hat n)=0\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(1+\alpha\beta)^2}\\
-\vec E_1\cdot(\hat k_1\times\hat n)=0\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(\alpha+\beta)^2}
+\vec E_1\perp\mathcal P\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(1+\alpha\beta)^2}\\
+\vec E_1\parallel\mathcal P\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(\alpha+\beta)^2}
 \end{lgathered}
 $$
 
