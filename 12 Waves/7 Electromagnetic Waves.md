@@ -86,7 +86,7 @@ $$
 $$
 \begin{lgathered}
 \theta_1=\theta_r\\
-\theta_1=\arccos(\frac{|\vec k\cdot\hat n|}{\|\vec k\|})\\
+\theta_1=\arccos(\frac{|\vec k_1\cdot\hat n|}{\|\vec k_1\|})\\
 n_{1}\sin(\theta_{1})=n_{2}\sin(\theta_{2})\\
 \theta_{c}=\arcsin(\frac{n_{2}}{n_{1}})\\
 f_1=f_r=f_2\\
@@ -96,7 +96,8 @@ f_1=f_r=f_2\\
 \hat n=\hat z\implies\begin{cases}
 k_{1x}=k_{\text{rx}}=k_{2x}\\
 k_{1y}=k_{\text{ry}}=k_{2y}\\
-k_{1z}=-k_{\text{rz}}
+k_{\text{rz}}=-k_{\text{1z}}\\
+k_{2z}k_{\text{1z}}>0\\
 \end{cases}
 \end{lgathered}
 $$
@@ -186,9 +187,7 @@ $$
 \begin{lgathered}
 \vec E\perp\mathcal P\\
 \hat s=\frac{\vec k\times\hat n}{\|\vec k\times\hat n\|}\\
-[a,b,c]\times\hat x=[0,c,-b]\\
-[a,b,c]\times\hat y=[-c,0,a]\\
-[a,b,c]\times\hat z=[b,-a,0]
+E_s=\vec E\cdot\hat s
 \end{lgathered}
 $$
 
@@ -202,7 +201,8 @@ $$
 $$
 \begin{lgathered}
 \vec E\parallel\mathcal P\\
-\hat p=\hat s\times\hat k
+\hat p=\hat s\times\hat k\\
+E_p=\vec E\cdot\hat p
 \end{lgathered}
 $$
 
@@ -214,9 +214,8 @@ $$
 ### polarization formula
 $$
 \begin{lgathered}
-E=E_s+E_p\\
-\text{unpolarized}\implies E_s=E_p=\frac{1}{\sqrt2}E\\
-\hat E=\hat x\implies\hat k_{1x}=\hat k_{\text{rx}}=\hat k_{2x}
+\text{polarized}\implies E=E_s+E_p\\
+\text{unpolarized}\implies E_s=E_p=\frac{1}{\sqrt2}E
 \end{lgathered}
 $$
 
@@ -282,6 +281,20 @@ $$
 \begin{lgathered}
 \vec E_1\perp\mathcal P\implies\frac{I_2}{I_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(1+\alpha\beta)^2}\\
 \vec E_1\parallel\mathcal P\implies\frac{I_2}{I_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(\alpha+\beta)^2}
+\end{lgathered}
+$$
+
+---
+### cross product
+- vector quantity of dissimilarity between two vectors
+
+---
+### cross product formula
+$$
+\begin{lgathered}
+\left[a,b,c\right]\times\hat x=[0,c,-b]\\
+[a,b,c]\times\hat y=[-c,0,a]\\
+[a,b,c]\times\hat z=[b,-a,0]
 \end{lgathered}
 $$
 
