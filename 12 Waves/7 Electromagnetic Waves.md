@@ -132,25 +132,25 @@ $$
 
 ---
 ### normal reflectance
-- fraction of incident normal power reflected into the first medium
+- fraction of incident normal intensity reflected into the first medium
 
 ---
 ### normal reflectance formula
 $$
 \begin{lgathered}
-\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{n_1-n_2}{n_1+n_2})^2\\
+\frac{I_r}{I_1}=(\frac{E_r}{E_1})^2=(\frac{n_1-n_2}{n_1+n_2})^2\\
 \end{lgathered}
 $$
 
 ---
 ### normal transmittance
-- fraction of incident normal power transmitted into the second medium
+- fraction of incident normal intensity transmitted into the second medium
 
 ---
 ### normal transmittance formula
 $$
 \begin{lgathered}
-\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4n_1n_2}{(n_1+n_2)^2}\\
+\frac{I_2}{I_1}=1-(\frac{E_r}{E_1})^2=\frac{4n_1n_2}{(n_1+n_2)^2}\\
 \end{lgathered}
 $$
 
@@ -254,27 +254,27 @@ $$
 
 ---
 ### general reflectance
-- fraction of incident general power reflected into the first medium
+- fraction of incident general intensity reflected into the first medium
 
 ---
 ### general reflectance formula
 $$
 \begin{lgathered}
-\vec E_1\perp\mathcal P\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{1-\alpha\beta}{1+\alpha\beta})^2\\
-\vec E_1\parallel\mathcal P\implies\frac{P_r}{P_1}=(\frac{E_r}{E_1})^2=(\frac{\alpha-\beta}{\alpha+\beta})^2
+\vec E_1\perp\mathcal P\implies\frac{I_r}{I_1}=(\frac{E_r}{E_1})^2=(\frac{1-\alpha\beta}{1+\alpha\beta})^2\\
+\vec E_1\parallel\mathcal P\implies\frac{I_r}{I_1}=(\frac{E_r}{E_1})^2=(\frac{\alpha-\beta}{\alpha+\beta})^2
 \end{lgathered}
 $$
 
 ---
 ### general transmittance
-- fraction of incident general power transmitted into the second medium
+- fraction of incident general intensity transmitted into the second medium
 
 ---
 ### general transmittance formula
 $$
 \begin{lgathered}
-\vec E_1\perp\mathcal P\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(1+\alpha\beta)^2}\\
-\vec E_1\parallel\mathcal P\implies\frac{P_2}{P_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(\alpha+\beta)^2}
+\vec E_1\perp\mathcal P\implies\frac{I_2}{I_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(1+\alpha\beta)^2}\\
+\vec E_1\parallel\mathcal P\implies\frac{I_2}{I_1}=1-(\frac{E_r}{E_1})^2=\frac{4\alpha\beta}{(\alpha+\beta)^2}
 \end{lgathered}
 $$
 
