@@ -90,7 +90,14 @@ $$
 n_{1}\sin(\theta_{1})=n_{2}\sin(\theta_{2})\\
 \theta_{c}=\arcsin(\frac{n_{2}}{n_{1}})\\
 f_1=f_r=f_2\\
-\frac{\lambda_2}{\lambda_1}=\frac{n_2}{n_1}
+\frac{\lambda_2}{\lambda_1}=\frac{n_2}{n_1}\\
+\|\vec k_1\|=\|\vec k_r\|\\
+\|\vec k_2\|=\frac{n_2}{n_1}\|\vec k_1\|\\
+\hat n=\hat z\implies\begin{cases}
+k_{1x}=k_{\text{rx}}=k_{2x}\\
+k_{1y}=k_{\text{ry}}=k_{2y}\\
+k_{1z}=-k_{\text{rz}}
+\end{cases}
 \end{lgathered}
 $$
 
@@ -207,9 +214,9 @@ $$
 ### polarization formula
 $$
 \begin{lgathered}
-\hat s\cdot\hat k=0\\
-\hat p\cdot\hat k=0\\
-\hat s\cdot\hat p=0
+E=E_s+E_p\\
+\text{unpolarized}\implies E_s=E_p=\frac{1}{\sqrt2}E\\
+\hat E=\hat x\implies\hat k_{1x}=\hat k_{\text{rx}}=\hat k_{2x}
 \end{lgathered}
 $$
 
@@ -221,8 +228,6 @@ $$
 ### general wave interface formula
 $$
 \begin{lgathered}
-E=E_s+E_p\\
-\text{unpolarized}\implies I_s=I_p=\frac{1}{2}I\\
 \alpha=\frac{\cos\theta_2}{\cos\theta_1}\\
 \beta=\frac{n_2}{n_1}
 \end{lgathered}
