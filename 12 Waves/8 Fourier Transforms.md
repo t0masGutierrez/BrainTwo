@@ -1,5 +1,5 @@
 ### fourier transform
-- integral transform decompose function into continuous spectrum of sinusoidal components
+- integral transform decompose function into continuous spectrum of sinusoidal waves
 - convert from spatiotemporal domain to frequency domain
 
 ---
@@ -14,7 +14,7 @@ $$
 
 ---
 ### traveling fourier transform
-- integral transform decompose spatiotemporal function into continuous spectrum of traveling sinusoidal components
+- integral transform decompose spatiotemporal function into continuous spectrum of traveling sinusoidal waves
 - convert from spatiotemporal domain to frequency domain
 
 ---
@@ -23,13 +23,13 @@ $$
 \begin{lgathered}
 f(x,t)=\int_{-\infty}^\infty[C(k)\cos(kx-\omega t)+S(k)\sin(kx-\omega t)]dk\\
 C(k)=\frac{1}{2\pi}\int_{-\infty}^\infty[f(x,0)\cos(kx)+\omega^{-1}\frac{\partial f}{\partial t}(x,0)\sin(kx)]dx\\
-S(k)=\frac{1}{2\pi}\int_{-\infty}^\infty[f(x,0)\cos(kx)-\omega^{-1}\frac{\partial f}{\partial t}(x,0)\sin(kx)]dx
+S(k)=\frac{1}{2\pi}\int_{-\infty}^\infty[f(x,0)\sin(kx)-\omega^{-1}\frac{\partial f}{\partial t}(x,0)\cos(kx)]dx
 \end{lgathered}
 $$
 
 ---
 ### symmetry
-- property of function describing its parity under reflection about the origin of its argument
+- property describing the parity of function under reflection of its argument
 
 ---
 ### symmetry formula
@@ -42,7 +42,7 @@ $$
 
 ---
 ### dirac delta
-- generalized function concentrated at single point, with unit integral, that extracts the value of function at that point through integration
+- generalized function concentrated at single point with unit integral
 
 ---
 ### dirac delta formula
@@ -52,9 +52,9 @@ H=\begin{cases}
 0,&x<a\\
 1,&x>a
 \end{cases}\\
-\delta(x-a)=\frac{dH}{dx}(x-a)\\
+\delta(x)=\frac{dH}{dx}(x)\\
 \delta(x-a)=\frac{1}{\pi}\int_0^\infty\cos[k(x-a)]dk=\frac{1}{\pi}\int_0^\infty[\cos(kx)\cos(ka)+\sin(kx)\sin(ka)]dk\\
-\int_{-\infty}^\infty\delta(x\pm a)f(x)dx=f(a)
+\int_{-\infty}^\infty\delta(x\pm a)f(x)dx=f(\mp a)
 \end{lgathered}
 $$
 
