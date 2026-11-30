@@ -50,13 +50,16 @@ $$
 ### dirac delta formula
 $$
 \begin{lgathered}
-H=\begin{cases}
+H(x)=\begin{cases}
 0,&x<a\\
 1,&x>a
 \end{cases}\\
-\delta(x)=\frac{dH}{dx}(x)\\
-\delta(x-a)=\frac{1}{\pi}\int_0^\infty\cos[k(x-a)]dk=\frac{1}{\pi}\int_0^\infty[\cos(kx)\cos(ka)+\sin(kx)\sin(ka)]dk\\
-\int_{-\infty}^\infty\delta(x\pm a)f(x)dx=f(\mp a)
+\delta(x)=\frac{d}{dx}H(x)\\
+\int_{-\infty}^{\infty}f(ax\pm b)\delta(cx\pm d)\,dx
+=\frac{1}{|c|}f\left(\mp\frac{ad}{c}\pm b\right)\\
+\int_{-\infty}^{\infty}f(h(x))\delta(g(x))dx
+=\sum_{i=1}^n\frac{f(h(x_i))}{|g'(x_i)|}\\
+\forall i\in(1,\dots,n):g(x_i)=0
 \end{lgathered}
 $$
 
