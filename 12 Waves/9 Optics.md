@@ -1,17 +1,19 @@
-### phasor
-- complex number representing the amplitude and phase of sinusoidal oscillation
+### diffraction grating
+- array of equally spaced slits generating maxima and separating light by wavelength
 
 ---
-### phasor formula
+### diffraction grating formula
 $$
 \begin{lgathered}
-\tilde f=\sum_{j=1}^nA_je^{i\phi_j}\\
-A=\sqrt{(\sum_{j=1}^nA_j\cos\phi_j)^2+(\sum_{j=1}^nA_j\sin\phi_j)^2}\\
-\phi=\arctan\frac{\sum_{j=1}^nA_j\sin\phi_j}{\sum_{j=1}^nA_j\cos\phi_j}\\
-f(t)=A\cos(\omega t+\phi)\\
-A=\text{amplitude}\\
-\phi=\text{phase angle}\\
-t=\text{time}
+d=\frac{1}{\sigma}\\
+d\sin\theta_m=m\lambda\implies\text{bright}\\
+d\sin\theta_m=(m+\frac{1}{2})\lambda\implies\text{dark}\\
+m_{\max}=\left\lfloor\frac{d}{\lambda}\right\rfloor\\
+\#m=2m_{\max}+1\\
+\frac{\Delta\theta}{\Delta\lambda}\approx\frac{m}{d\cos\theta_m}\\
+\Delta\theta_{\text{half}}\approx\frac{\lambda}{Nd\cos\theta}\\
+\Delta\lambda_{\min}=\frac{\lambda}{|m|N}\\
+m\in\mathbb Z
 \end{lgathered}
 $$
 
@@ -23,19 +25,16 @@ $$
 ### double slit interference formula
 $$
 \begin{lgathered}
-\Delta r=d\sin\theta\\
-\Delta\phi=k\Delta r\\
+I(\theta)=I_0\cos^2b=I_0\cos^2(\frac{\pi d\sin\theta}{\lambda})\\
 b=\frac{\Delta\phi}{2}\\
-I(\theta)=4I_1\cos^2b\\
-\Delta r=m\lambda\implies\text{bright}\\
-\Delta r=(m+\frac{1}{2})\lambda\implies\text{dark}\\
-m\in\mathbb Z\\
-\Delta r=\text{path length difference}\\
+\Delta\phi=k\Delta r\\
+\Delta r=d\sin\theta\\
+r=\text{path length}\\
 d=\text{slit spacing}\\
-\theta=\text{angle}\\
 k=\text{wavenumber}\\
+\phi=\text{phase angle}\\
 I=\text{intensity}\\
-\phi=\text{phase angle}
+\lambda=\text{wavelength}
 \end{lgathered}
 $$
 
@@ -67,15 +66,14 @@ $$
 ### single slit diffraction formula
 $$
 \begin{lgathered}
-\Delta\rho=a\sin\theta\\
-\Delta\varphi=k\Delta\rho\\
+I(\theta)=I_0\frac{\sin^2\beta}{\beta^2}=I_0\frac{\sin^2(\frac{\pi a\sin\theta}{\lambda})}{(\frac{\pi a\sin\theta}{\lambda})^2}\\
 \beta=\frac{\Delta\varphi}{2}\\
-I(\theta)=I(0)\frac{\sin^2\beta}{\beta^2}\\
-\Delta\rho=0\implies\text{bright}\\
-\Delta\rho=m\lambda\implies\text{dark}\\
-m\in\mathbb Z\setminus\set{0}\\
+\Delta\varphi=k\Delta\rho\\
+\Delta\rho=a\sin\theta\\
 a=\text{slit width}\\
-\theta=\text{angle}\\
+k=\text{wavenumber}\\
+\rho=\text{path length}\\
+\varphi=\text{phase angle}\\
 I=\text{intensity}\\
 \lambda=\text{wavelength}
 \end{lgathered}
@@ -105,11 +103,14 @@ $$
 ### multiple slit interference formula
 $$
 \begin{lgathered}
-I(\theta)=I_1\frac{\sin^2(Nb)}{\sin^2(b)}\\
+I(\theta)=I_0\frac{\sin^2(Nb)}{\sin^2(b)}\\
 \Delta r=p\lambda\implies\text{bright}\\
 \Delta r=\frac{q\lambda}{N}\implies\text{dark}\\
 p\in\mathbb Z\\
-q\in\mathbb Z\setminus N\mathbb Z
+q\in\mathbb Z\setminus N\mathbb Z\\
+I=\text{intensity}\\
+N=\text{number of slits}\\
+\lambda=\text{wavelength}
 \end{lgathered}
 $$
 
@@ -123,7 +124,9 @@ $$
 \begin{lgathered}
 \text{\# minima}=N-1\\
 \text{\# secondary maxima}=N-2\\
-I(0)=N^2I_1
+I(0)=N^2I_0\\
+N=\text{number of slits}\\
+I=\text{intensity}
 \end{lgathered}
 $$
 
@@ -136,28 +139,9 @@ $$
 ### multiple slit diffraction-interference formula
 $$
 \begin{lgathered}
-I(\theta)=I_1(\frac{\sin^2\beta}{\beta^2})(\frac{\sin^2Nb}{\sin^2b})\\
+I(\theta)=I_0(\frac{\sin^2\beta}{\beta^2})(\frac{\sin^2Nb}{\sin^2b})\\
 I=\text{intensity}\\
 N=\text{number of slits}
-\end{lgathered}
-$$
-
----
-### diffraction grating
-- array of equally spaced slits generating sharp interference maxima and separating light by wavelength
-
----
-### diffraction grating formula
-$$
-\begin{lgathered}
-d=\frac{1}{\sigma}\\
-d\sin\theta_n=n\lambda\\
-n_{\max}=\left\lfloor\frac{d}{\lambda}\right\rfloor\\
-\#m=2n_{\max}+1\\
-\frac{\Delta\theta}{\Delta\lambda}\approx\frac{n}{d\cos\theta_n}\\
-\Delta\theta_{\text{half}}\approx\frac{\lambda}{Nd\cos\theta_n}\\
-\frac{\lambda}{\Delta\lambda_{\min}}=nN\\
-n\in\mathbb N
 \end{lgathered}
 $$
 
@@ -171,7 +155,6 @@ $$
 \begin{lgathered}
 \theta_{\text{min}}\approx\frac{\lambda}{a}\\
 \theta_{\text{min}}\approx1.22\frac{\lambda}{D}\\
-\theta=\text{angle}\\
 \lambda=\text{wavelength}\\
 a=\text{slit width}\\
 D=\text{diameter}

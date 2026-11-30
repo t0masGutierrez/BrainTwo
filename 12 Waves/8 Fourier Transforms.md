@@ -78,3 +78,21 @@ $$
 $$
 
 ---
+### phasor
+- complex number representing the amplitude and phase of sinusoidal oscillation
+
+---
+### phasor formula
+$$
+\begin{lgathered}
+\tilde f=\sum_{j=1}^nA_je^{i\phi_j}\\
+A=\sqrt{(\sum_{j=1}^nA_j\cos\phi_j)^2+(\sum_{j=1}^nA_j\sin\phi_j)^2}\\
+\phi=\arctan\frac{\sum_{j=1}^nA_j\sin\phi_j}{\sum_{j=1}^nA_j\cos\phi_j}\\
+f(t)=A\cos(\omega t+\phi)\\
+A=\text{amplitude}\\
+\phi=\text{phase angle}\\
+t=\text{time}
+\end{lgathered}
+$$
+
+---
