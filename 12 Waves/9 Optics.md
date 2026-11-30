@@ -1,5 +1,5 @@
 ### diffraction grating
-- array of equally spaced slits generating maxima and separating light by wavelength
+- array of equally spaced slits producing maxima and separating light by wavelength
 
 ---
 ### diffraction grating formula
@@ -25,73 +25,10 @@ $$
 ### double slit interference formula
 $$
 \begin{lgathered}
-I(\theta)=I_0\cos^2b=I_0\cos^2(\frac{\pi d\sin\theta}{\lambda})\\
-b=\frac{\Delta\phi}{2}\\
-\Delta\phi=k\Delta r\\
-\Delta r=d\sin\theta\\
-r=\text{path length}\\
+I(\theta)=I_0\cos^2(\frac{\pi d\sin\theta}{\lambda})\\
+I=\text{intensity}\\
 d=\text{slit spacing}\\
-k=\text{wavenumber}\\
-\phi=\text{phase angle}\\
-I=\text{intensity}\\
 \lambda=\text{wavelength}
-\end{lgathered}
-$$
-
----
-### double slit spacing
-- position and separation of interference fringes on screen
-
----
-### double slit spacing formula
-$$
-\begin{lgathered}
-y=L\tan\theta\approx L\sin\theta\\
-y\approx\frac{m\lambda L}{d}\implies\text{bright}\\
-y\approx\frac{(m+\frac{1}{2})\lambda L}{d}\implies\text{dark}\\
-\Delta y=\frac{\lambda L}{d}\\
-m\in\mathbb Z\\
-y=\text{position}\\
-L=\text{screen distance}\\
-\lambda=\text{wavelength}\\
-d=\text{slit distance}
-\end{lgathered}
-$$
-
----
-### single slit diffraction
-- spreading and interference of waves passing through single slit of finite width
-
----
-### single slit diffraction formula
-$$
-\begin{lgathered}
-I(\theta)=I_0\frac{\sin^2\beta}{\beta^2}=I_0\frac{\sin^2(\frac{\pi a\sin\theta}{\lambda})}{(\frac{\pi a\sin\theta}{\lambda})^2}\\
-\beta=\frac{\Delta\varphi}{2}\\
-\Delta\varphi=k\Delta\rho\\
-\Delta\rho=a\sin\theta\\
-a=\text{slit width}\\
-k=\text{wavenumber}\\
-\rho=\text{path length}\\
-\varphi=\text{phase angle}\\
-I=\text{intensity}\\
-\lambda=\text{wavelength}
-\end{lgathered}
-$$
-
----
-### single slit width
-- angular and spatial separation between the first diffraction minima on either side of the central maximum
-
----
-### single slit width formula
-$$
-\begin{lgathered}
-\Delta\theta_1\approx\frac{2\lambda}{a}\\
-\Delta y_1\approx\frac{2\lambda L}{a}\\
-\lambda=\text{wavelength}\\
-a=\text{slit width}\\
-L=\text{screen distance}
 \end{lgathered}
 $$
 
@@ -103,45 +40,43 @@ $$
 ### multiple slit interference formula
 $$
 \begin{lgathered}
-I(\theta)=I_0\frac{\sin^2(Nb)}{\sin^2(b)}\\
-\Delta r=p\lambda\implies\text{bright}\\
-\Delta r=\frac{q\lambda}{N}\implies\text{dark}\\
-p\in\mathbb Z\\
-q\in\mathbb Z\setminus N\mathbb Z\\
+I(\theta)=(\frac{I_0}{N^2})\frac{\sin^2(N\frac{\pi d\sin\theta}{\lambda})}{\sin^2(\frac{\pi d\sin\theta}{\lambda})}\\
 I=\text{intensity}\\
 N=\text{number of slits}\\
+d=\text{slit spacing}\\
 \lambda=\text{wavelength}
 \end{lgathered}
 $$
 
 ---
-### multiple slit interference extrema
-- number of minima and secondary maxima between adjacent principal maxima of pure multiple slit interference
+### diffraction
+- spreading and interference of waves passing through slit of finite width
 
 ---
-### multiple slit interference extrema formula
+### diffraction formula
 $$
 \begin{lgathered}
-\text{\# minima}=N-1\\
-\text{\# secondary maxima}=N-2\\
-I(0)=N^2I_0\\
-N=\text{number of slits}\\
-I=\text{intensity}
+I(\theta)=I_0\frac{\sin^2(\frac{\pi a\sin\theta}{\lambda})}{(\frac{\pi a\sin\theta}{\lambda})^2}\\
+I=\text{intensity}\\
+a=\text{slit width}\\
+\lambda=\text{wavelength}
 \end{lgathered}
 $$
 
 ---
 ### multiple slit diffraction-interference
-- each slit generates diffraction pattern
-- interference between the slits adds fringes within that diffraction pattern
+- each slit produces diffraction pattern
+- interference between the slits produces fringes within that diffraction pattern
 
 ---
 ### multiple slit diffraction-interference formula
 $$
 \begin{lgathered}
-I(\theta)=I_0(\frac{\sin^2\beta}{\beta^2})(\frac{\sin^2Nb}{\sin^2b})\\
+I(\theta)=(\frac{I_0}{N^2})(\frac{\sin^2(\frac{\pi a\sin\theta}{\lambda})}{(\frac{\pi a\sin\theta}{\lambda})^2})(\frac{\sin^2(N\frac{\pi d\sin\theta}{\lambda})}{\sin^2(\frac{\pi d\sin\theta}{\lambda})})\\
 I=\text{intensity}\\
-N=\text{number of slits}
+N=\text{number of slits}\\
+d=\text{slit spacing}\\
+\lambda=\text{wavelength}
 \end{lgathered}
 $$
 
@@ -158,6 +93,63 @@ $$
 \lambda=\text{wavelength}\\
 a=\text{slit width}\\
 D=\text{diameter}
+\end{lgathered}
+$$
+
+---
+### interference extrema
+- number of minima and secondary maxima between adjacent principal maxima of multiple slit interference
+
+---
+### interference extrema formula
+$$
+\begin{lgathered}
+I(0)=N^2I_0\\
+\text{\# minima}=N-1\\
+\text{\# secondary maxima}=N-2\\
+d\sin\theta_p=p\lambda\implies\text{bright}\\
+d\sin\theta_q=\frac{q\lambda}{N}\implies\text{dark}\\
+p\in\mathbb Z\\
+q\in\mathbb Z\setminus N\mathbb Z\\
+N=\text{number of slits}\\
+I=\text{intensity}
+\end{lgathered}
+$$
+
+---
+### interference spacing
+- position and separation of interference extrema on screen
+
+---
+### interference spacing formula
+$$
+\begin{lgathered}
+y=L\tan\theta\approx L\sin\theta\\
+y\approx\frac{m\lambda L}{d}\implies\text{bright}\\
+y\approx\frac{(m+\frac{j}{2})\lambda L}{d}\implies\text{dark}\\
+\Delta y=\frac{\lambda L}{d}\\
+m\in\mathbb Z\\
+j\in(1,\dots,N-1)\\
+y=\text{position}\\
+L=\text{screen distance}\\
+\lambda=\text{wavelength}\\
+d=\text{slit distance}
+\end{lgathered}
+$$
+
+---
+### diffraction width
+- angular and spatial separation between the first diffraction minima on either side of the central maximum
+
+---
+### diffraction width formula
+$$
+\begin{lgathered}
+\Delta\theta_1\approx\frac{2\lambda}{a}\\
+\Delta y_1\approx\frac{2\lambda L}{a}\\
+\lambda=\text{wavelength}\\
+a=\text{slit width}\\
+L=\text{screen distance}
 \end{lgathered}
 $$
 
