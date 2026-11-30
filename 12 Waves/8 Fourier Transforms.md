@@ -36,7 +36,9 @@ $$
 $$
 \begin{lgathered}
 f(-x)=f(x)\implies\int_{-\infty}^\infty f(x)dx=2\int_{0}^\infty f(x)dx\\
-f(-x)=-f(x)\implies\int_{-\infty}^\infty f(x)dx=0
+f(-x)=-f(x)\implies\int_{-\infty}^\infty f(x)dx=0\\
+f(-x)=f(x)\implies\int_{-\infty}^0f(x)dx=\int_{0}^\infty f(x)dx\\
+f(-x)=-f(x)\implies\int_{-\infty}^0f(x)dx=-\int_{0}^\infty f(x)dx
 \end{lgathered}
 $$
 
