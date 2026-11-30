@@ -78,6 +78,24 @@ t=\text{time}\\
 $$
 
 ---
+### electromagnetic wave
+- relationship between electric field, magnetic field, and wavevector
+
+---
+### electromagnetic wave formula
+$$
+\begin{lgathered}
+\vec B=\frac{1}{v}(\frac{\vec k}{\|\vec k\|}\times\vec E)\\
+\vec E=v(\vec B\times\frac{\vec k}{\|\vec k\|})\\
+\frac{\vec k}{\|\vec k\|}=\frac{\vec E\times\vec B}{\|\vec E\times\vec B\|}\\
+v=\frac{E}{B}=\frac{\omega}{\|\vec k\|}\\
+\hat E\times\hat B=\hat k\\
+\hat B\times\hat k=\hat E\\
+\hat k\times\hat E=\hat B\\
+\end{lgathered}
+$$
+
+---
 ### interface
 - boundary between two media
 
@@ -201,7 +219,7 @@ $$
 $$
 \begin{lgathered}
 \vec E\parallel\mathcal P\\
-\hat p=\hat s\times\hat k\\
+\hat p=\hat s\times\frac{\vec k}{\|\vec k\|}\\
 E_p=\vec E\cdot\hat p
 \end{lgathered}
 $$
@@ -294,7 +312,24 @@ $$
 \begin{lgathered}
 \left[a,b,c\right]\times\hat x=[0,c,-b]\\
 [a,b,c]\times\hat y=[-c,0,a]\\
-[a,b,c]\times\hat z=[b,-a,0]
+[a,b,c]\times\hat z=[b,-a,0]\\
+\begin{bmatrix}
+a_x\\
+a_y\\
+a_z
+\end{bmatrix}
+\times
+\begin{bmatrix}
+b_x\\
+b_y\\
+b_z
+\end{bmatrix}
+=
+\begin{bmatrix}
+a_yb_z-a_zb_y\\
+a_zb_x-a_xb_z\\
+a_xb_y-a_yb_x
+\end{bmatrix}
 \end{lgathered}
 $$
 
