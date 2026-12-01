@@ -1,3 +1,71 @@
+### double phasor
+- complex number representing the amplitude and phase of two waves
+
+---
+### double phasor formula
+$$
+\begin{lgathered}
+\tilde f=A_1e^{i\phi_1}+A_2e^{i\phi_2}\\
+A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(\phi_2-\phi_1)}\\
+\phi=\arctan(\frac{A_1\sin\phi_1+A_2\sin\phi_2}{A_1\cos\phi_1+A_2\cos\phi_2})\\
+f(t)=A\cos(\omega t+\phi)\\
+A=\text{amplitude}\\
+\phi=\text{phase angle}\\
+t=\text{time}
+\end{lgathered}
+$$
+
+---
+### multiple phasor
+- complex number representing the amplitude and phase of multiple waves
+
+---
+### multiple phasor formula
+$$
+\begin{lgathered}
+\tilde f=\sum_{j=1}^nA_je^{i\phi_j}\\
+A=\sqrt{(\sum_{j=1}^nA_j\cos\phi_j)^2+(\sum_{j=1}^nA_j\sin\phi_j)^2}\\
+\phi=\arctan\frac{\sum_{j=1}^nA_j\sin\phi_j}{\sum_{j=1}^nA_j\cos\phi_j}\\
+f(t)=A\cos(\omega t+\phi)\\
+A=\text{amplitude}\\
+\phi=\text{phase angle}\\
+t=\text{time}
+\end{lgathered}
+$$
+
+---
+### constructive interference
+- combination of two or more waves equal larger wave
+
+---
+### constructive interference formula
+$$
+\begin{lgathered}
+\Delta\phi=k\Delta r=\frac{2\pi d\sin\theta}{\lambda}=0\\
+k=\text{wavenumber}\\
+r=\text{path length}\\
+d=\text{slit distance}\\
+\lambda=\text{wavelength}
+\end{lgathered}
+$$
+
+---
+### destructive interference
+- combination of two or more waves equal smaller wave
+
+---
+### destructive interference formula
+$$
+\begin{lgathered}
+\Delta\phi=k\Delta r=\frac{2\pi d\sin\theta}{\lambda}=\pi\\
+k=\text{wavenumber}\\
+r=\text{path length}\\
+d=\text{slit distance}\\
+\lambda=\text{wavelength}
+\end{lgathered}
+$$
+
+---
 ### diffraction grating
 - array of equally spaced slits producing maxima and separating light by wavelength
 
@@ -10,6 +78,7 @@ d\sin\theta_m=m\lambda\implies\text{bright}\\
 d\sin\theta_m=(m+\frac{1}{2})\lambda\implies\text{dark}\\
 m_{\max}=\left\lfloor\frac{d}{\lambda}\right\rfloor\\
 \#m=2m_{\max}+1\\
+b=\frac{\Delta\phi}{2}\\
 \frac{\Delta\theta}{\Delta\lambda}\approx\frac{m}{d\cos\theta_m}\\
 \Delta\theta_{\text{half}}\approx\frac{\lambda}{Nd\cos\theta}\\
 \Delta\lambda_{\min}=\frac{\lambda}{|m|N}\\
