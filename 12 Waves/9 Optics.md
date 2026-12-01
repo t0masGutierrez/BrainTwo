@@ -67,7 +67,7 @@ $$
 
 ---
 ### diffraction grating
-- array of equally spaced slits producing maxima and separating light by wavelength
+- array of equally spaced slits which separates polychromatic light into its constituent wavelengths
 
 ---
 ### diffraction grating formula
@@ -78,10 +78,9 @@ d\sin\theta_m=m\lambda\implies\text{bright}\\
 d\sin\theta_m=(m+\frac{1}{2})\lambda\implies\text{dark}\\
 m_{\max}=\left\lfloor\frac{d}{\lambda}\right\rfloor\\
 \#m=2m_{\max}+1\\
-b=\frac{\Delta\phi}{2}\\
 \frac{\Delta\theta}{\Delta\lambda}\approx\frac{m}{d\cos\theta_m}\\
 \Delta\theta_{\text{half}}\approx\frac{\lambda}{Nd\cos\theta}\\
-\Delta\lambda_{\min}=\frac{\lambda}{|m|N}\\
+\Delta\lambda>\frac{0.5(\lambda_1+\lambda_2)}{|m|N}\\
 m\in\mathbb Z
 \end{lgathered}
 $$
@@ -158,10 +157,12 @@ $$
 $$
 \begin{lgathered}
 \theta_{\text{min}}\approx\frac{\lambda}{a}\\
-\theta_{\text{min}}\approx1.22\frac{\lambda}{D}\\
+\theta_{\text{min}}\approx1.22\frac{\lambda}{D}\approx\frac{\Delta x}{L}\\
 \lambda=\text{wavelength}\\
 a=\text{slit width}\\
-D=\text{diameter}
+D=\text{diameter}\\
+\Delta x=\text{resolution}\\
+L=\text{camera distance}
 \end{lgathered}
 $$
 
