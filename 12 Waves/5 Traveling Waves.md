@@ -245,17 +245,3 @@ $$
 $$
 
 ---
-### conservation of energy
-- amplitude transmission coefficient subtraction with amplitude reflection coefficient equal 1
-- transmittance addition with reflectance equal 1
-
----
-### conservation of energy formula
-$$
-\begin{lgathered}
-\frac{A_2}{A_1}-\frac{A_r}{A_1}=1\\
-\frac{P_2}{P_1}+\frac{P_r}{P_1}=1
-\end{lgathered}
-$$
-
----
