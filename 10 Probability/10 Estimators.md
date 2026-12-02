@@ -240,7 +240,7 @@ X_i\sim N(\mu_i,\sigma_i^2)\\
 \nu=n_1+n_2-2\\
 S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}
 \end{cases}
-&\implies(\overline X_1-\overline X_2)\pm t_{1-\alpha/2}\sqrt{S_p(\frac1{n_1}+\frac1{n_2})}\\
+&\implies(\overline X_1-\overline X_2)\pm t_{1-\alpha/2}\sqrt{S_p^2(\frac1{n_1}+\frac1{n_2})}\\
 \end{lgathered}
 $$
 
