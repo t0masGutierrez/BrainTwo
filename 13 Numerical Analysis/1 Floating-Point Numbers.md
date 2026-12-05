@@ -69,7 +69,7 @@ $$
 \begin{lgathered}
 p(x)=c_0+x(c_1+x(c_2+\dots+x(c_{n-1}+xc_n)))\iff\begin{cases}
 b_n=c_n\\
-b_k=c_k+xc_{k+1}\\
+b_k=c_k+xb_{k+1}\\
 k=n-1,n-2,\dots,0\\
 p(x)=b_0
 \end{cases}\\
