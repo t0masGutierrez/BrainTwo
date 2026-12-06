@@ -44,7 +44,8 @@
     "2 Solving Equations.md",
     "3 Solving Systems of Equations.md",
     "4 Interpolation.md",
-    "5 Derivatives and Integrals.md"
+    "5 Numerical Differentiation.md",
+    "6 Numerical Integration.md"
   ],
   "2 Geometry": [
     "1 Lines and Angles.md",

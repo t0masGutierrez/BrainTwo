@@ -212,7 +212,7 @@ $$
 $$
 \begin{lgathered}
 \pm0.00\dots00\times2^{-1022}\\
-2^{-1024}=4.94\times10^{-324}\\
+2^{-1074}=4.94\times10^{-324}\\
 (1-2^{-52})2^{-1022}=2.23\times10^{-308}\\
 2^{-1022}=2.23\times10^{-308}\\
 (2-2^{-52})2^{1023}=1.80\times10^{308}\\
@@ -242,10 +242,10 @@ $$
 ### rounding formula
 $$
 \begin{lgathered}
-b_{k+1}<\frac12\implies b_k'=b_k\\
-b_{k+1}>\frac12\implies b_k'=b_k+\epsilon_{\text{mach}}\\
-(b_{k+1}=\frac12)\land(b_k=0)\implies b_k'=b_k\\
-(b_{k+1}=\frac12)\land(b_k=1)\implies b_k'=b_k+\epsilon_{\text{mach}}\\
+0.b_{k+1}\cdots<\frac12\implies(1.b_1\dots b_k)'=1.b_1\dots b_k\\
+0.b_{k+1}\cdots>\frac12\implies(1.b_1\dots b_k)'=1.b_1\dots b_k+\epsilon_{\text{mach}}\\
+(0.b_{k+1}\cdots=\frac12)\land(b_k=0)\implies(1.b_1\dots b_k)'=1.b_1\dots b_k\\
+(0.b_{k+1}\cdots=\frac12)\land(b_k=1)\implies(1.b_1\dots b_k)'=1.b_1\dots b_k+\epsilon_{\text{mach}}\\
 \end{lgathered}
 $$
 
@@ -315,7 +315,8 @@ $$
 ### floating-point representation formula
 $$
 \begin{lgathered}
-\text{fl}(x)=(1+\epsilon_{\text{mach}})x
+\text{fl}(x)=(1+\delta)x\\
+|\delta|\le\frac{1}{2}\epsilon_{\text{mach}}
 \end{lgathered}
 $$
 
@@ -342,7 +343,7 @@ $$
 ### underflow formula
 $$
 \begin{lgathered}
-0<|x|<2^{-2022}\\
+0<|x|<2^{-1022}\\
 x=\text{real number}
 \end{lgathered}
 $$
