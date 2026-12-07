@@ -15,7 +15,7 @@ $$
 
 ---
 ### finite difference
-- approximate derivative using function values at finitely separated points
+- approximate derivative using weighted slope of discrete function values
 
 ---
 ### finite difference formula
@@ -24,35 +24,6 @@ $$
 D_h(x)=\frac{f(x+h)-f(x)}{h}\\
 f'(x)=\lim_{h\rightarrow0}D_hf(x)\\
 h=\text{step size}
-\end{lgathered}
-$$
-
----
-### truncation error
-- error because of approximating the derivative with finite step size
-
----
-### truncation error formula
-$$
-\begin{lgathered}
-e_T(h)=D_h^{(k)}f(x)-f^{(k)}(x)\\
-h=\text{step size}\\
-k=\text{derivative order}
-\end{lgathered}
-$$
-
----
-### order of accuracy
-- how quickly truncation error decrease as the step size approach zero
-
----
-### order of accuracy formula
-$$
-\begin{lgathered}
-e_T(h)=O(h^p)\iff\exists C,h_0>0,\forall h\in(0,h_0):|e_T(h)|\le Ch^p\\
-h=\text{step size}\\
-p=\text{accuracy order}\\
-C=\text{constant}
 \end{lgathered}
 $$
 
@@ -195,7 +166,7 @@ $$
 
 ---
 ### general finite difference
-- construct finite difference approximation of arbitrary derivative order and accuracy using weighted function values
+- construct finite difference approximation of arbitrary derivative using weighted slope of discrete function values
 
 ---
 ### general finite difference formula
@@ -211,8 +182,21 @@ h=\text{step size}
 $$
 
 ---
+### truncation error
+- error because of approximating the derivative with finite step size
+
+---
+### truncation error formula
+$$
+\begin{lgathered}
+e_T(h)=O(h^p)\\
+h=\text{step size}
+\end{lgathered}
+$$
+
+---
 ### rounding error
-- error because of finite-precision numerical calculations
+- error because of approximating the derivative with finite-precision
 
 ---
 ### rounding error formula
@@ -220,7 +204,8 @@ $$
 \begin{lgathered}
 e_R(h)=O(\frac{\epsilon_{\text{mach}}}{h^k})\\
 \epsilon_{\text{mach}}=\text{machine precision}\\
-h=\text{step size}
+h=\text{step size}\\
+k=\text{derivative order}
 \end{lgathered}
 $$
 
@@ -301,8 +286,8 @@ $$
 \begin{lgathered}
 L_i(x)=\prod_{j=0\\j\ne i}\frac{x-x_j}{x_i-x_j}\\
 P_n(x)=\sum_{i=0}^nf(x_i)L_i(x)\\
-f^{(k)}(x)\approx P_n^{(k)}(x)\\
 P_n^{(k)}(x)=\sum_{i=0}^nf(x_i)L_i^{(k)}(x)\\
+f^{(k)}(x)\approx P_n^{(k)}(x)\\
 P=\text{interpolating polynomial}\\
 L=\text{lagrange polynomial}\\
 k=\text{derivative order}

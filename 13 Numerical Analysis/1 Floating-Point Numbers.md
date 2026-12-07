@@ -242,10 +242,10 @@ $$
 ### rounding formula
 $$
 \begin{lgathered}
-0.b_{k+1}\cdots<\frac12\implies(1.b_1\dots b_k)'=1.b_1\dots b_k\\
-0.b_{k+1}\cdots>\frac12\implies(1.b_1\dots b_k)'=1.b_1\dots b_k+\epsilon_{\text{mach}}\\
-(0.b_{k+1}\cdots=\frac12)\land(b_k=0)\implies(1.b_1\dots b_k)'=1.b_1\dots b_k\\
-(0.b_{k+1}\cdots=\frac12)\land(b_k=1)\implies(1.b_1\dots b_k)'=1.b_1\dots b_k+\epsilon_{\text{mach}}\\
+0.b_{k+1}b_{k+2}\cdots<\frac12\implies(1.b_1b_2\dots b_k)'=1.b_1b_2\dots b_k\\
+0.b_{k+1}b_{k+2}\cdots>\frac12\implies(1.b_1b_2\dots b_k)'=1.b_1b_2\dots b_k+\epsilon_{\text{mach}}\\
+(0.b_{k+1}b_{k+2}\cdots=\frac12)\land(b_k=0)\implies(1.b_1b_2\dots b_k)'=1.b_1b_2\dots b_k\\
+(0.b_{k+1}b_{k+2}\cdots=\frac12)\land(b_k=1)\implies(1.b_1b_2\dots b_k)'=1.b_1b_2\dots b_k+\epsilon_{\text{mach}}\\
 \end{lgathered}
 $$
 

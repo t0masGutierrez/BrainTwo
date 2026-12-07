@@ -154,8 +154,8 @@ $$
 $$
 \begin{lgathered}
 I(0)=N^2I_0\\
-\text{\# minima}=N-1\\
-\text{\# secondary maxima}=N-2\\
+\#\text{ minima}=N-1\\
+\#\text{ secondary maxima}=N-2\\
 N=\text{number of slits}\\
 I=\text{intensity}
 \end{lgathered}
