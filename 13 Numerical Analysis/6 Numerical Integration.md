@@ -41,6 +41,20 @@ p=\text{accuracy order}
 $$
 
 ---
+### experimental order of accuracy
+- order of accuracy convergence
+
+---
+### experimental order of accuracy formula
+$$
+\begin{lgathered}
+e(h)=Ch^p+o(h^p)\\
+\lim_{h\rightarrow0}\frac{e(h)}{e(h/2)}=2^p\\
+p\approx\log_2|\frac{e(h)}{e(h/2)}|\approx\log_2|\frac{Q(h)-Q(h/2)}{Q(h/2)-Q(h/4)}|
+\end{lgathered}
+$$
+
+---
 ### degree of precision
 - highest polynomial degree whose quadrature equal integral
 
@@ -69,20 +83,6 @@ n-1,&n=2m
 m\in\mathbb N\\
 p=d+1\\
 n=\text{number of nodes}
-\end{lgathered}
-$$
-
----
-### accuracy convergence
-- order of accuracy convergence
-
----
-### accuracy convergence formula
-$$
-\begin{lgathered}
-e(h)=Ch^p+o(h^p)\\
-\lim_{h\rightarrow0}\frac{e(h)}{e(h/2)}=2^p\\
-p\approx\log_2|\frac{e(h)}{e(h/2)}|\approx\log_2|\frac{Q(h)-Q(h/2)}{Q(h/2)-Q(h/4)}|
 \end{lgathered}
 $$
 

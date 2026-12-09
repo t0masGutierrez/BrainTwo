@@ -5,16 +5,18 @@
 ### simultaneity property formula
 $$
 \begin{lgathered}
-a_{n}(t)\frac{d^{n}y}{dt^{n}}+a_{n-1}(t)\frac{d^{n-1}y}{dt^{n-1}}+\dots+a_{0}y=0\implies\begin{cases}\frac{dx_{1}}{dt}=x_{2}\\
+a_{n}(t)\frac{d^{n}y}{dt^{n}}+a_{n-1}(t)\frac{d^{n-1}y}{dt^{n-1}}+\dots+a_{0}y=0\\
+\begin{cases}
+x_{1}(t)=y\\
+x_{2}(t)=\frac{dy}{dt}\\
+\ \ \ \vdots\\
+x_{n}(t)=\frac{d^{n-1}y}{dt^{n-1}}
+\end{cases}\implies\begin{cases}\frac{dx_{1}}{dt}=x_{2}\\
 \frac{dx_{2}}{dt}=x_{3}\\
 \ \ \ \vdots\\
 \frac{dx_{n-1}}{dt}=x_{n}\\
 \frac{dx_{n}}{dt}=-(\frac{a_{n-1}(t)x_{n}+a_{n-2}(t)x_{n-1}+\dots+a_{0}x_{1}}{a_{n}(t)})
 \end{cases}\\
-x_{1}(t)=y\\
-x_{2}(t)=\frac{dy}{dt}\\
-\vdots\\
-x_{n}(t)=\frac{d^{n-1}y}{dt^{n-1}}
 \end{lgathered}
 $$
 
