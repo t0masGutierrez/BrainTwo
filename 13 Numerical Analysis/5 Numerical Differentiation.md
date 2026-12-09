@@ -2,18 +2,6 @@
 
 
 ---
-### symbolic differentiation
-- compute the exact derivative of function using calculus
-
----
-### symbolic differentiation formula
-$$
-\begin{lgathered}
-f'(x)=\frac{d}{dx}f(x)
-\end{lgathered}
-$$
-
----
 ### finite difference
 - approximate derivative using weighted slope of discrete function values
 
@@ -273,24 +261,6 @@ h=\text{step size}\\
 k=\text{derivative order}\\
 K=\text{leading coefficient}\\
 p,q=\text{accuracy order}\\
-\end{lgathered}
-$$
-
----
-### interpolatory differentiation
-- approximate function using polynomial interpolation and differentiate the interpolating polynomial
-
----
-### interpolatory differentiation formula
-$$
-\begin{lgathered}
-L_i(x)=\prod_{j=0\\j\ne i}\frac{x-x_j}{x_i-x_j}\\
-P_n(x)=\sum_{i=0}^nf(x_i)L_i(x)\\
-P_n^{(k)}(x)=\sum_{i=0}^nf(x_i)L_i^{(k)}(x)\\
-f^{(k)}(x)\approx P_n^{(k)}(x)\\
-P=\text{interpolating polynomial}\\
-L=\text{lagrange polynomial}\\
-k=\text{derivative order}
 \end{lgathered}
 $$
 
