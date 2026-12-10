@@ -10,7 +10,8 @@
 $$
 \begin{lgathered}
 f'(x)\approx\frac{f(x+h)-f(x)}{h}\\
-|e|\le\frac{h}{2}\max\limits_{t\in[x,x+h]}|f''(t)|
+|e_T|\le\frac{h}{2}\max\limits_{t\in[x,x+h]}|f''(t)|\\
+|e_R|\le\frac{2\epsilon_{\text{mach}}}{h}
 \end{lgathered}
 $$
 
@@ -23,20 +24,8 @@ $$
 $$
 \begin{lgathered}
 f'(x)\approx\frac{f(x)-f(x-h)}{h}\\
-|e|\le\frac{-h}{2}\max\limits_{t\in[x-h,x]}|f''(t)|
-\end{lgathered}
-$$
-
----
-### first-order first centered difference
-- approximate first derivative with second order of accuracy using function values on both sides of the target
-
----
-### first-order first centered difference formula
-$$
-\begin{lgathered}
-f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}\\
-|e|\le\frac{h^2}{6}\max\limits_{t\in[x-h,x+h]}|f'''(t)|
+|e_T|\le\frac{h}{2}\max\limits_{t\in[x-h,x]}|f''(t)|\\
+|e_R|\le\frac{2\epsilon_{\text{mach}}}{h}
 \end{lgathered}
 $$
 
@@ -49,7 +38,8 @@ $$
 $$
 \begin{lgathered}
 f'(x)\approx\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}\\
-|e|\le\frac{-h^2}{3}\max\limits_{t\in[x,x+2h]}|f'''(t)|
+|e_T|\le\frac{h^2}{3}\max\limits_{t\in[x,x+2h]}|f'''(t)|\\
+|e_R|\le\frac{4\epsilon_{\text{mach}}}{h}
 \end{lgathered}
 $$
 
@@ -62,7 +52,22 @@ $$
 $$
 \begin{lgathered}
 f'(x)\approx\frac{3f(x)-4f(x-h)+f(x-2h)}{2h}\\
-|e|\le\frac{-h^2}{3}\max\limits_{t\in[x-2h,x]}|f'''(t)|
+|e_T|\le\frac{h^2}{3}\max\limits_{t\in[x-2h,x]}|f'''(t)|\\
+|e_R|\le\frac{4\epsilon_{\text{mach}}}{h}
+\end{lgathered}
+$$
+
+---
+### second-order first centered difference
+- approximate first derivative with second order of accuracy using function values on both sides of the target
+
+---
+### second-order first centered difference formula
+$$
+\begin{lgathered}
+f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}\\
+|e_T|\le\frac{h^2}{6}\max\limits_{t\in[x-h,x+h]}|f'''(t)|\\
+|e_R|\le\frac{\epsilon_{\text{mach}}}{h}
 \end{lgathered}
 $$
 
@@ -75,20 +80,22 @@ $$
 $$
 \begin{lgathered}
 f''(x)\approx\frac{f(x-h)-2f(x)+f(x+h)}{h^2}\\
-|e|\le\frac{h^2}{12}\max\limits_{t\in[x-h,x+h]}f^{(4)}(t)
+|e_T|\le\frac{h^2}{12}\max\limits_{t\in[x-h,x+h]}f^{(4)}(t)\\
+|e_R|\le\frac{4\epsilon_{\text{mach}}}{h^2}
 \end{lgathered}
 $$
 
 ---
 ### fourth-order first centered difference
-- approximate first derivative with fourth order of accuracy using function values at and to the left of the target
+- approximate first derivative with fourth order of accuracy using function values on both sides of the target
 
 ---
 ### fourth-order first centered difference formula
 $$
 \begin{lgathered}
 f'(x)\approx\frac{f(x-2h)-8f(x-h)+8f(x+h)-f(x+2h)}{12h}\\
-|e|\le\frac{-h^4}{30}\max\limits_{t\in[x-2h,x+2h]}|f^{(5)}(t)|
+|e_T|\le\frac{h^4}{30}\max\limits_{t\in[x-2h,x+2h]}|f^{(5)}(t)|\\
+|e_R|\le\frac{3\epsilon_{\text{mach}}}{2h}
 \end{lgathered}
 $$
 
@@ -101,7 +108,8 @@ $$
 $$
 \begin{lgathered}
 f''(x)\approx\frac{-f(x-2h)+16f(x-h)-30f(x)+16f(x+h)-f(x+2h)}{12h^2}\\
-|e|\le\frac{-h^4}{90}\max\limits_{t\in[x-2h,x+2h]}|f^{(6)}(t)|
+|e_T|\le\frac{h^4}{90}\max\limits_{t\in[x-2h,x+2h]}|f^{(6)}(t)|\\
+|e_R|\le\frac{16\epsilon_{\text{mach}}}{3h^2}
 \end{lgathered}
 $$
 
@@ -113,17 +121,14 @@ $$
 ### taylor expansion formula
 $$
 \begin{lgathered}
-f(x+h)=\sum_{k=0}^{m}\frac{f^{(k)}(x)}{k!}h^k+R_m\\
-R_m=\frac{f^{(m+1)}(c)}{(m+1)!}h^{m+1}\\
-c\in(x,x+h)\\
-h=\text{step size}\\
-R=\text{remainder}
+f(x+h)\approx\sum_{k=0}^{m}\frac{f^{(k)}(x)}{k!}h^k+\frac{f^{(m+1)}(t)}{(m+1)!}h^{m+1}\\
+t\in(x,x+h)
 \end{lgathered}
 $$
 
 ---
 ### general finite difference
-- construct finite difference approximation of arbitrary derivative using weighted slope of discrete function values
+- construct finite difference approximation of arbitrary derivative using weighted linear combination of discrete function values
 
 ---
 ### general finite difference formula
@@ -174,10 +179,7 @@ $$
 ### total error bound formula
 $$
 \begin{lgathered}
-|e(h)|\le|e_T(h)|+|e_R(h)|\\
-|e^+(h)|\le\frac{h}{2}\max_{t\in[x,x+h]}|f''(t)|+\frac{2\epsilon_{\text{mach}}}{h}\\[6pt]
-|e^-(h)|\le\frac{h}{2}\max_{t\in[x-h,x]}|f''(t)|+\frac{2\epsilon_{\text{mach}}}{h}\\[6pt]
-|e^0(h)|\le\frac{h^2}{6}\max_{t\in[x-h,x+h]}|f^{(3)}(t)|+\frac{\epsilon_{\text{mach}}}{h}
+|e|\le|e_T|+|e_R|
 \end{lgathered}
 $$
 
@@ -205,7 +207,7 @@ $$
 ### general optimal step size formula
 $$
 \begin{lgathered}
-h_*=(\frac{kR\epsilon_{\text{mach}}}{pT})^{p+k}\\
+h_*=(\frac{kR\epsilon_{\text{mach}}}{pT})^{1/(p+k)}\\
 k=\text{derivative order}\\
 R=\text{rounding error coefficient}\\
 \epsilon_{\text{mach}}=\text{machine precision}\\
