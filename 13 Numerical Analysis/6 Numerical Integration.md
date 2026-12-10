@@ -112,22 +112,8 @@ $$
 ### trapezoid rule formula
 $$
 \begin{lgathered}
-\int_{x_0}^{x_1}f(x)dx\approx\frac{h}{2}(y_0+y_1)\\
-h=x_1-x_0\\
-x_i=x_0+ih\\
-f(x_i)=y_i
-\end{lgathered}
-$$
-
----
-### trapezoid error
-- absolute distance between integral and trapezoid quadrature
-
----
-### trapezoid error formula
-$$
-\begin{lgathered}
-|e_1(f)|\le\frac{h^3}{12}\max\limits_{x\in[x_0,x_1]}|f''(x)|\\
+\int_{a}^{b}f(x)dx\approx(b-a)[\frac{f(a)+f(b)}{2}]\\
+|e_1(f)|\le\frac{(b-a)^3}{12}\max\limits_{t\in[a,b]}|f''(t)|\\
 n=2\\
 d=1\\
 p=2
@@ -143,21 +129,8 @@ $$
 ### simpsons 1/3 rule formula
 $$
 \begin{lgathered}
-\int_{x_0}^{x_2}f(x)dx\approx\frac{h}{3}(y_0+4y_1+y_2)\\
-h=\frac{x_2-x_0}{2}\\
-f(x_i)=y_i
-\end{lgathered}
-$$
-
----
-### simpsons 1/3 error
-- absolute distance between integral and simpsons 1/3 quadrature
-
----
-### simpsons error formula
-$$
-\begin{lgathered}
-|e_1(f)|\le\frac{h^5}{90}\max\limits_{x\in[x_0,x_2]}|f^{(4)}(x)|\\
+\int_{a}^{b}f(x)dx\approx\frac{b-a}{6}[f(a)+4f(\frac{a+b}{2})+f(b)]\\
+|e_1(f)|\le\frac{(b-a)^5}{2880}\max\limits_{t\in[a,b]}|f^{(4)}(t)|\\
 n=3\\
 d=3\\
 p=4
@@ -174,19 +147,7 @@ $$
 \begin{lgathered}
 \int_{x_0}^{x_3}f(x)dx\approx\frac{3h}{8}(y_0+3y_1+3y_2+y_3)\\
 h=\frac{x_3-x_0}{3}\\
-f(x_i)=y_i
-\end{lgathered}
-$$
-
----
-### simpsons 3/8 error
-- absolute distance between integral and simpsons 3/8 quadrature
-
----
-### simpsons 3/8 error formula
-$$
-\begin{lgathered}
-|e_1(f)|\le\frac{3h^5}{80}\max\limits_{x\in[x_0,x_3]}|f^{(4)}(x)|\\
+|e_1(f)|\le\frac{3h^5}{80}\max\limits_{x\in[x_0,x_3]}|f^{(4)}(t)|\\
 n=4\\
 d=3\\
 p=4
@@ -202,21 +163,8 @@ $$
 ### midpoint rule formula
 $$
 \begin{lgathered}
-\int_{x_0}^{x_1}f(x)dx\approx hy_1\\
-h=x_1-x_0\\
-f(x_0+\frac{h}{2})=y_1
-\end{lgathered}
-$$
-
----
-### midpoint error
-- absolute distance between integral and midpoint quadrature
-
----
-### midpoint error formula
-$$
-\begin{lgathered}
-|e_1(f)|\le\frac{h^3}{24}\max\limits_{x\in[x_0,x_1]}|f''(x)|\\
+\int_{a}^{b}f(x)dx\approx(b-a)f(\frac{a+b}{2})\\
+|e_1(f)|\le\frac{(b-a)h^2}{24}\max\limits_{t\in[a,b]}|f''(t)|\\
 n=1\\
 d=1\\
 p=2
@@ -248,22 +196,9 @@ $$
 ### composite trapezoid rule formula
 $$
 \begin{lgathered}
-\int_{x_0}^{x_n}f(x)dx\approx\frac{h}{2}(y_0+2\sum_{i=1}^{n-1}y_i+y_n)\\
-h=\frac{x_n-x_0}{n}\\
-f(x_i)=y_i
-\end{lgathered}
-$$
-
----
-### composite trapezoid error
-- absolute distance between integral and piecewise trapezoid quadrature
-
----
-### composite trapezoid error formula
-$$
-\begin{lgathered}
-|e_n(f)|\le\frac{(x_n-x_0)^3}{12n^2}\max\limits_{x\in[x_0,x_n]}|f''(x)|\\
-n=2\\
+\int_{a}^{b}f(x)dx\approx\frac{h}{2}[f(a)+2\sum_{i=1}^{m-1}f(x_i)+f(b)]\\
+|e_n(f)|\le\frac{(b-a)h^2}{12n^2}\max\limits_{t\in[a,b]}|f''(x)|\\
+n=m\\
 d=1\\
 p=2
 \end{lgathered}
@@ -279,22 +214,8 @@ $$
 $$
 \begin{lgathered}
 \int_{x_0}^{x_n}f(x)dx\approx\frac{h}{3}(y_0+4\sum_{i=1}^{n/2}y_{2i-1}+2\sum_{i=1}^{n/2-1}y_{2i}+y_n)\\
-n=2m\\
-h=\frac{x_n-x_0}{n}\\
-f(x_i)=y_i
-\end{lgathered}
-$$
-
----
-### composite simpsons 1/3 error
-- absolute distance between integral and piecewise simpsons 1/3 quadrature
-
----
-### composite simpsons 1/3 error formula
-$$
-\begin{lgathered}
 |e_n(f)|\le\frac{(x_n-x_0)^5}{180n^4}\max\limits_{x\in[x_0,x_n]}|f^{(4)}(x)|\\
-n=3\\
+n=2m\\
 d=3\\
 p=4
 \end{lgathered}
@@ -309,22 +230,8 @@ $$
 $$
 \begin{lgathered}
 \int_{x_0}^{x_n}f(x)dx\approx\frac{3h}{8}(y_0+3\sum_{i=1}^{n/3}(y_{3i-2}+y_{3i-1})+2\sum_{i=1}^{n/3-1}y_{3i}+y_n)\\
-n=3m\\
-h=\frac{x_n-x_0}{n}\\
-f(x_i)=y_i
-\end{lgathered}
-$$
-
----
-### composite simpsons 3/8 error
-- absolute distance between integral and piecewise simpsons 3/8 quadrature
-
----
-### composite simpsons 3/8 error formula
-$$
-\begin{lgathered}
 |e_n(f)|\le\frac{(x_n-x_0)^5}{80n^4}\max\limits_{x\in[x_0,x_n]}|f^{(4)}(x)|\\
-n=4\\
+n=3m\\
 d=3\\
 p=4
 \end{lgathered}
@@ -340,21 +247,8 @@ $$
 $$
 \begin{lgathered}
 \int_{x_0}^{x_n}f(x)dx\approx h\sum_{i=0}^{n-1}y_i\\
-h=\frac{x_n-x_0}{n}\\
-f(x_i+\frac{h}{2})=y_i
-\end{lgathered}
-$$
-
----
-### composite midpoint error
-- absolute distance between integral and piecewise midpoint quadrature
-
----
-### composite midpoint error formula
-$$
-\begin{lgathered}
 |e_n(f)|\le\frac{(x_n-x_0)^3}{24n^2}\max\limits_{x\in[x_0,x_n]}|f''(x)|\\
-n=n\\
+n=m\\
 d=1\\
 p=2
 \end{lgathered}
