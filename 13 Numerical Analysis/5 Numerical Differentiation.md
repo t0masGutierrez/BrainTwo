@@ -2,61 +2,41 @@
 
 
 ---
-### finite difference
-- approximate derivative using weighted slope of discrete function values
-
----
-### finite difference formula
-$$
-\begin{lgathered}
-D_h(x)=\frac{f(x+h)-f(x)}{h}\\
-f'(x)=\lim_{h\rightarrow0}D_hf(x)\\
-h=\text{step size}
-\end{lgathered}
-$$
-
----
-### first forward difference
+### first-order first forward difference
 - approximate first derivative with first order of accuracy using function values at and to the right of the target
 
 ---
-### first forward difference formula
+### first-order first forward difference formula
 $$
 \begin{lgathered}
-D_h^+f(x)=\frac{f(x+h)-f(x)}{h}\\
-e_T^+(h)=\frac{h}{2}f''(c)\\
-c\in(x,x+h)\\
-h=\text{step size}
+f'(x)\approx\frac{f(x+h)-f(x)}{h}\\
+|e|\le\frac{h}{2}\max\limits_{t\in[x,x+h]}|f''(t)|
 \end{lgathered}
 $$
 
 ---
-### first backward difference
+### first-order first backward difference
 - approximate first derivative with first order of accuracy using function values at and to the left of the target
 
 ---
-### first backward difference formula
+### first-order first backward difference formula
 $$
 \begin{lgathered}
-D_h^-f(x)=\frac{f(x)-f(x-h)}{h}\\
-e_T^-(h)=\frac{-h}{2}f''(c)\\
-c\in(x-h,x)\\
-h=\text{step size}
+f'(x)\approx\frac{f(x)-f(x-h)}{h}\\
+|e|\le\frac{-h}{2}\max\limits_{t\in[x-h,x]}|f''(t)|
 \end{lgathered}
 $$
 
 ---
-### first centered difference
+### first-order first centered difference
 - approximate first derivative with second order of accuracy using function values on both sides of the target
 
 ---
-### first centered difference formula
+### first-order first centered difference formula
 $$
 \begin{lgathered}
-D_h^0f(x)=\frac{f(x+h)-f(x-h)}{2h}\\
-e_T^0(h)=\frac{h^2}{6}f'''(c)\\
-c\in(x-h,x+h)\\
-h=\text{step size}
+f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}\\
+|e|\le\frac{h^2}{6}\max\limits_{t\in[x-h,x+h]}|f'''(t)|
 \end{lgathered}
 $$
 
@@ -68,10 +48,8 @@ $$
 ### second-order first forward difference formula
 $$
 \begin{lgathered}
-D_h^+f(x)=\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}\\
-e_T^0(h)=\frac{-h^2}{3}f'''(c)\\
-c\in(x,x+2h)\\
-h=\text{step size}
+f'(x)\approx\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}\\
+|e|\le\frac{-h^2}{3}\max\limits_{t\in[x,x+2h]}|f'''(t)|
 \end{lgathered}
 $$
 
@@ -83,10 +61,8 @@ $$
 ### second-order first backward difference formula
 $$
 \begin{lgathered}
-D_h^-f(x)=\frac{3f(x)-4f(x-h)+f(x-2h)}{2h}\\
-e_T^-(h)=\frac{-h^2}{3}f'''(c)\\
-c\in(x-2h,x)\\
-h=\text{step size}
+f'(x)\approx\frac{3f(x)-4f(x-h)+f(x-2h)}{2h}\\
+|e|\le\frac{-h^2}{3}\max\limits_{t\in[x-2h,x]}|f'''(t)|
 \end{lgathered}
 $$
 
@@ -98,10 +74,8 @@ $$
 ### second-order second centered difference
 $$
 \begin{lgathered}
-D_h^{(2)0}f(x)=\frac{f(x-h)-2f(x)+f(x+h)}{h^2}\\
-e_T^{(2)0}(h)=\frac{h^2}{12}f^{(4)}(c)\\
-c\in(x-h,x+h)\\
-h=\text{step size}
+f''(x)\approx\frac{f(x-h)-2f(x)+f(x+h)}{h^2}\\
+|e|\le\frac{h^2}{12}\max\limits_{t\in[x-h,x+h]}f^{(4)}(t)
 \end{lgathered}
 $$
 
@@ -113,11 +87,8 @@ $$
 ### fourth-order first centered difference formula
 $$
 \begin{lgathered}
-D_h^0f(x)=
-\frac{f(x-2h)-8f(x-h)+8f(x+h)-f(x+2h)}{12h}\\
-e_T^{0}(h)=\frac{-h^4}{30}f^{(5)}(c)\\
-c\in(x-2h,x+2h)\\
-h=\text{step size}
+f'(x)\approx\frac{f(x-2h)-8f(x-h)+8f(x+h)-f(x+2h)}{12h}\\
+|e|\le\frac{-h^4}{30}\max\limits_{t\in[x-2h,x+2h]}|f^{(5)}(t)|
 \end{lgathered}
 $$
 
@@ -129,10 +100,8 @@ $$
 ### fourth-order second centered difference
 $$
 \begin{lgathered}
-D_h^{(2)0}f(x)=\frac{-f(x-2h)+16f(x-h)-30f(x)+16f(x+h)-f(x+2h)}{12h^2}\\
-e_T^{(2)0}(h)=\frac{-h^4}{90}f^{(6)}(c)\\
-c\in(x-2h,x+2h)\\
-h=\text{step size}
+f''(x)\approx\frac{-f(x-2h)+16f(x-h)-30f(x)+16f(x+h)-f(x+2h)}{12h^2}\\
+|e|\le\frac{-h^4}{90}\max\limits_{t\in[x-2h,x+2h]}|f^{(6)}(t)|
 \end{lgathered}
 $$
 
@@ -160,7 +129,7 @@ $$
 ### general finite difference formula
 $$
 \begin{lgathered}
-D_h^{(k)}f(x)=\frac{1}{h^k}\sum_{i=1}^nw_if(x+a_ih)\\
+f^{(k)}(x)\approx\frac{1}{h^k}\sum_{i=1}^nw_if(x+a_ih)\\
 k=\text{derivative order}\\
 n=\text{number of stencil points}\\
 w=\text{stencil weight}\\
