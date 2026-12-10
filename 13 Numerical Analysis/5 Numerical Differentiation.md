@@ -16,11 +16,11 @@ h=\text{step size}
 $$
 
 ---
-### first-order first forward difference
+### first forward difference
 - approximate first derivative with first order of accuracy using function values at and to the right of the target
 
 ---
-### first-order first forward difference formula
+### first forward difference formula
 $$
 \begin{lgathered}
 D_h^+f(x)=\frac{f(x+h)-f(x)}{h}\\
@@ -31,16 +31,31 @@ h=\text{step size}
 $$
 
 ---
-### first-order first backward difference
+### first backward difference
 - approximate first derivative with first order of accuracy using function values at and to the left of the target
 
 ---
-### first-order first backward difference formula
+### first backward difference formula
 $$
 \begin{lgathered}
 D_h^-f(x)=\frac{f(x)-f(x-h)}{h}\\
 e_T^-(h)=\frac{-h}{2}f''(c)\\
 c\in(x-h,x)\\
+h=\text{step size}
+\end{lgathered}
+$$
+
+---
+### first centered difference
+- approximate first derivative with second order of accuracy using function values on both sides of the target
+
+---
+### first centered difference formula
+$$
+\begin{lgathered}
+D_h^0f(x)=\frac{f(x+h)-f(x-h)}{2h}\\
+e_T^0(h)=\frac{h^2}{6}f'''(c)\\
+c\in(x-h,x+h)\\
 h=\text{step size}
 \end{lgathered}
 $$
@@ -71,21 +86,6 @@ $$
 D_h^-f(x)=\frac{3f(x)-4f(x-h)+f(x-2h)}{2h}\\
 e_T^-(h)=\frac{-h^2}{3}f'''(c)\\
 c\in(x-2h,x)\\
-h=\text{step size}
-\end{lgathered}
-$$
-
----
-### second-order first centered difference
-- approximate first derivative with second order of accuracy using function values on both sides of the target
-
----
-### second-order first centered difference formula
-$$
-\begin{lgathered}
-D_h^0f(x)=\frac{f(x+h)-f(x-h)}{2h}\\
-e_T^0(h)=\frac{h^2}{6}f'''(c)\\
-c\in(x-h,x+h)\\
 h=\text{step size}
 \end{lgathered}
 $$
