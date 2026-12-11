@@ -250,9 +250,6 @@ $$
 $$
 \begin{lgathered}
 y_{i+1}=y_i+hf(t_{i+1},y_{i+1})\\
-z_0=y_i+hf(t_i,y_i)\\
-z_{k+1}=z_k-\frac{z_k-y_i-hf(t_{i+1},z_k)}{1-h\frac{\partial}{\partial y}f(t_{i+1},z_k)}\\
-g(z)=z-y_i-hf(t_{i+1},z)=0\\
 e_{i+1}=O(h^2)\\
 E_i=O(h)
 \end{lgathered}
@@ -267,20 +264,17 @@ $$
 $$
 \begin{lgathered}
 y_{i+1}=y_i+\frac{h}{2}[f(t_i,y_i)+f(t_{i+1},y_{i+1})]\\
-z_0=y_i+hf(t_i,y_i)\\
-z_{k+1}=z_k-\frac{z_k-y_i-\frac{h}{2}[f(t_i,y_i)+f(t_{i+1},z_k)]}{1-\frac{h}{2}\frac{\partial}{\partial y}f(t_{i+1},z_k)}\\
-g(z)=z-y_i-\frac{h}{2}[f(t_i,y_i)+f(t_{i+1},z)]=0\\
 e_{i+1}=O(h^3)\\
 E_i=O(h^2)
 \end{lgathered}
 $$
 
 ---
-### lipschitz condition
+### lipschitz constant
 - how rapidly function can change with respect to its input
 
 ---
-### lipschitz condition formula
+### lipschitz constant formula
 $$
 \begin{lgathered}
 \frac{|f(t,y_1)-f(t,y_2)|}{|y_1-y_2|}\leq L\\
