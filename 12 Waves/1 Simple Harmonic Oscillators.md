@@ -33,7 +33,7 @@ $$
 ### simple harmonic oscillator formula
 $$
 \begin{lgathered}
-F+kx=\frac{d^2x}{dt^2}+\frac{k}{m}x=0\\
+F+kx=m\frac{d^2x}{dt^2}+kx=0\\
 x(t)=A\cos(\omega t+\phi)\\
 A=\sqrt{x_{0}^{2}+\frac{v_{0}^{2}}{\omega^{2}}}\\
 \phi=\arctan(\frac{-v_{0}}{\omega x_{0}})\\
