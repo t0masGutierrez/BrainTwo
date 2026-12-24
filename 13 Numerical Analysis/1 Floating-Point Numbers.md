@@ -133,7 +133,7 @@ x=\pm\sum_{k=-\infty}^{m}b_k2^{k}\in\set{0,1,2,3,4,5,6,7,8,9}\iff b_k=\lfloor\fr
 k=0,\dots,\lfloor\frac{\log x}{\log2}\rfloor\\
 x<(\cdot)\implies k>0\\
 x>(\cdot)\implies k<0\\
-x=\text{digit}\\
+x=\text{real number}\\
 b=\text{bit}
 \end{lgathered}
 $$
@@ -149,7 +149,7 @@ $$
 \#s=1\\
 \#p=5\implies B=15\\
 \#f=10\\
-t=11\\
+\#t=11\\
 \#=\text{number of bits}\\
 s=\text{sign}\\
 p=\text{real exponent}\\
@@ -170,7 +170,7 @@ $$
 \#s=1\\
 \#p=8\implies B=127\\
 \#f=23\\
-t=24\\
+\#t=24\\
 \#=\text{number of bits}\\
 s=\text{sign}\\
 p=\text{real exponent}\\
@@ -191,7 +191,7 @@ $$
 \#s=1\\
 \#p=11\implies B=1023\\
 \#f=52\\
-t=53\\
+\#t=53\\
 \#=\text{number of bits}\\
 s=\text{sign}\\
 p=\text{real exponent}\\
@@ -211,7 +211,8 @@ $$
 \begin{lgathered}
 \text{fl}(a\circ b)=(a\circ b)(1+\delta)\\
 \circ\in\{+,-,\times,\div\}\\
-|\delta|\le\frac{1}{2}\epsilon_{\text{mach}}
+|\delta|\le\frac{1}{2}\epsilon_{\text{mach}}\\
+a,b=\text{real number}
 \end{lgathered}
 $$
 
@@ -286,6 +287,7 @@ $$
 0.b_{k+1}b_{k+2}\cdots>\frac12\implies(1.b_1b_2\dots b_k)'=1.b_1b_2\dots b_k+\epsilon_{\text{mach}}\\
 (0.b_{k+1}b_{k+2}\cdots=\frac12)\land(b_k=0)\implies(1.b_1b_2\dots b_k)'=1.b_1b_2\dots b_k\\
 (0.b_{k+1}b_{k+2}\cdots=\frac12)\land(b_k=1)\implies(1.b_1b_2\dots b_k)'=1.b_1b_2\dots b_k+\epsilon_{\text{mach}}\\
+b=\text{bit}
 \end{lgathered}
 $$
 
@@ -326,7 +328,7 @@ $$
 $$
 \begin{lgathered}
 e'<5\times10^{-p}\\
-e=\text{error}\\
+e'=\text{relative error}\\
 p=\text{real exponent}
 \end{lgathered}
 $$
@@ -339,7 +341,7 @@ $$
 ### machine precision formula
 $$
 \begin{lgathered}
-\epsilon_{\text{mach}}=2^{1-t}\\
+\epsilon_{\text{mach}}=2^{1-\#t}\\
 t=\text{significand}
 \end{lgathered}
 $$
@@ -366,19 +368,6 @@ $$
 $$
 \begin{lgathered}
 |x|>1.80\times10^{308}\\
-x=\text{real number}
-\end{lgathered}
-$$
-
----
-### catastrophic cancellation
-- subtraction of two nearly equal floating-point numbers amplify the existing relative error
-
----
-### catastrophic cancellation formula
-$$
-\begin{lgathered}
-x\approx y\implies\frac{|x|+|y|}{|x-y|}\gg1\\
 x=\text{real number}
 \end{lgathered}
 $$

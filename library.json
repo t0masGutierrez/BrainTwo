@@ -41,8 +41,8 @@
   ],
   "13 Numerical Analysis": [
     "1 Floating-Point Numbers.md",
-    "2 Solving Equations.md",
-    "3 Solving Systems of Equations.md",
+    "2 Solving Nonlinear Equations.md",
+    "3 Solving Systems of Linear Equations.md",
     "4 Polynomial Interpolation.md",
     "5 Numerical Differentiation.md",
     "6 Numerical Integration.md",
