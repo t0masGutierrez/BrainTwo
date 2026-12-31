@@ -2,21 +2,6 @@
 
 
 ---
-### linear equation
-- equation expressing linear combination of variables equal constant
-
----
-### linear equation formula
-$$
-\begin{lgathered}
-\sum_{i=1}^{n}a_{i}x_{i}=b\\
-a=\text{coefficient}\\
-x=\text{variable}\\
-b=\text{constant}
-\end{lgathered}
-$$
-
----
 ### system of linear equations
 - collection of $m$ linear equations, each with linear combination of the same $n$ variables
 
@@ -55,103 +40,110 @@ A=\text{coefficient matrix}\\
 $$
 
 ---
-### type I row operation
-- row scaling
-
----
-### type I row operation formula
-$$
-\begin{lgathered}
-\langle R_i\rangle\leftarrow c\langle R_i\rangle\\
-R=\text{row}\\
-i=\text{row index}\\
-c=\text{scalar}
-\end{lgathered}
-$$
-
----
-### type II row operation
-- row replacement
-
----
-### type II row operation formula
-$$
-\begin{lgathered}
-\langle R_i\rangle\leftarrow\langle R_i\rangle-c\langle R_j\rangle\\
-R=\text{row}\\
-i,j=\text{row index}\\
-c=\text{scalar}
-\end{lgathered}
-$$
-
----
-### type III row operation
-- row swapping
-
----
-### type III row operation formula
-$$
-\begin{lgathered}
-\langle R_i\rangle\leftrightarrow\langle R_j\rangle\\
-R=\text{row}\\
-i,j=\text{row index}
-\end{lgathered}
-$$
-
----
-### row echelon form
-- all zero rows occur below nonzero rows
-- leading nonzero entry of each nonzero row occurs strictly to the right of the leading entry of the preceding row
-- all entries below each leading entry equal zero
-
----
-### row echelon form formula
-$$
-\begin{lgathered}
-\begin{bmatrix}
-a_{11}&a_{12}&a_{13}&\cdots&a_{1n}\\
-0&a_{22}&a_{23}&\cdots&a_{2n}\\
-0&0&a_{33}&\cdots&a_{3n}\\
-\vdots&\vdots&\vdots&\ddots&\vdots\\
-0&0&0&\cdots&a_{\text{mn}}
-\end{bmatrix}
-\end{lgathered}
-$$
-
----
 ### naive gaussian elimination
-- form the augmented matrix of the system
-- form the row echelon matrix of the system
-- perform type I row operation on the 1st entry of 1st row such that its 1
-- perform type II row operation on all entries below the pivot entry such that its 0
-- if zero pivot entry then naive gaussian elimination fail
-- final form of the system equal row echelon form
-- back substitute for the particular solution of system of linear equations
+- transform linear system into equivalent upper triangular system that can be solved using backward substitution
 
 ---
 ### naive gaussian elimination formula
 $$
 \begin{lgathered}
-A\vec x=\vec b\implies U\vec x=\vec c\\
-A=\text{coefficient matrix}\\
-\vec x=\text{real vector}\\
-U=\text{upper triangular matrix}\\
-\vec b,\vec c=\text{constant vector}
+A^{(1)}=A\\
+\vec b^{(1)}=\vec b\\
+k=1,\dots,n-1\\
+p_k=a_{\text{kk}}^{(k)}\\
+m_{\text{ik}}=\frac{a_{\text{ik}}^{(k)}}{a_{\text{kk}}^{(k)}}\\
+\langle R_i\rangle\leftarrow\langle R_i\rangle-m_{\text{ik}}\langle R_k\rangle\\
+U=A^{(n)}\\
+\vec c=\vec b^{(n)}\\
+A\vec x=\vec b\rightarrow U\vec x=\vec c\\
+x_i=\frac{c_i-\sum_{j=i+1}^nu_{\text{ij}}x_j}{u_{\text{ii}}}
 \end{lgathered}
 $$
 
 ---
 ### naive gaussian elimination complexity
-- speed of naive gaussian elimination
+- number of  naive gaussian elimination operations performed as function of input size
 
 ---
 ### naive gaussian elimination complexity formula
 $$
 \begin{lgathered}
-N_{\text{elim}}=\frac{2}{3}n^3+\frac{1}{2}n^2-\frac{7}{6}n\approx\frac{2}{3}n^3\\
-N_{\text{back}}=n^2\\
-N=k(\frac{2}{3}n^3+n^2)\approx\frac{2}{3}kn^3\\
-\frac{T_2}{T_1}=\frac{N_2}{N_1}
+T_{\text{elim}}(n)=\frac{2}{3}n^3+\frac{1}{2}n^2-\frac{7}{6}n\\
+T_{\text{back}}(n)=n^2\\
+T(n)=\frac{2}{3}n^3+\frac{3}{2}n^2-\frac{7}{6}n
+\end{lgathered}
+$$
+
+---
+### partial pivoting
+- select pivot entry according to its size along pivot column
+
+---
+### partial pivoting formula
+$$
+\begin{lgathered}
+p=\arg\max_{k\le i\le n}|a_{\text{ik}}^{(k)}|\\
+\langle R_k\rangle\leftrightarrow\langle R_p\rangle\\
+\forall i>k:|m_{\text{ik}}|\le1
+\end{lgathered}
+$$
+
+---
+### scaled partial pivoting
+- select pivot entry according to its size relative to the scale of its row along pivot column
+
+---
+### scaled partial pivoting formula
+$$
+\begin{lgathered}
+s_i=\max\limits_{1\le j\le n}|a_{\text{ij}}|\\
+r_i=\frac{|a_{\text{ik}}^{(k)}|}{s_i}\\
+p=\arg\max_{k\le i\le n}r_i\\
+\langle R_k\rangle\leftrightarrow\langle R_p\rangle\\
+\forall i>k:|m_{\text{ik}}|\le1
+\end{lgathered}
+$$
+
+---
+### complete pivoting
+- select pivot entry according to its size along matrix
+
+---
+### complete pivoting formula
+$$
+\begin{lgathered}
+(p,q)=\arg\max_{k\le i,j\le n}|a_{\text{ij}}^{(k)}|\\
+\langle R_k\rangle\leftrightarrow\langle R_p\rangle\\
+\langle C_k\rangle\leftrightarrow\langle C_q\rangle\\
+PAQ=LU
+\end{lgathered}
+$$
+
+---
+### permutation matrix
+- type III row operation with identity matrix
+- permutation matrix multiplication with coefficient matrix equal type III row operation
+
+---
+### permutation matrix formula
+$$
+\begin{lgathered}
+P^T=P^{-1}\\
+PP^T=P^TP=I\\
+P=P_rP_{r-1}\dots P_2P_1\\
+\det(P)=(-1)^r
+\end{lgathered}
+$$
+
+---
+### matrix factorization
+- separate the elimination process from the right-hand side, allowing the same matrix factorization to be reused for multiple systems
+
+---
+### matrix factorization formula
+$$
+\begin{lgathered}
+A=LU
 \end{lgathered}
 $$
 
@@ -168,14 +160,14 @@ $$
 ### LU factorization formula
 $$
 \begin{lgathered}
-A\vec x=\vec b\\
-m_{\text{ij}}=\frac{a_{\text{ij}}}{a_{\text{jj}}}\\
-\langle R_i\rangle\leftarrow\langle R_i\rangle-m_{\text{ij}}\langle R_j\rangle\\
-L=I\\
-U=A\\
-A=LU\\
-L\vec y=\vec b\implies y_i=\frac{b_i-\sum_{j=1}^{i-1}m_{\text{ij}}y_j}{m_{\text{jj}}}\\
-U\vec x=\vec y\implies x_i=\frac{y_i-\sum_{j=i+1}^nu_{\text{ij}}x_j}{u_{\text{jj}}}\\
+A\vec x=\vec b\rightarrow A=LU\\
+L^{(1)}=I\\
+U^{(1)}=A\\
+m_{\text{ik}}=\frac{u_{\text{ik}}}{u_{\text{kk}}}\\
+L_{\text{ik}}=m_{\text{ik}}\\
+U_{i}\leftarrow U_i-m_{\text{ik}}U_k\\
+L\vec y=\vec b\rightarrow y_i=\frac{b_i-\sum_{j=1}^{i-1}l_{\text{ij}}y_j}{l_{\text{jj}}}\\
+U\vec x=\vec y\rightarrow x_i=\frac{y_i-\sum_{j=i+1}^nu_{\text{ij}}x_j}{u_{\text{ii}}}\\
 \end{lgathered}
 $$
 
@@ -187,10 +179,35 @@ $$
 ### LU factorization complexity formula
 $$
 \begin{lgathered}
-N_{\text{elim}}\approx\frac{2}{3}n^3\\
-N_{\text{back}}=n^2\\
-N=\frac{2}{3}n^3+kn^2\approx\frac{2}{3}n^3\\
-\frac{T_2}{T_1}=\frac{N_2}{N_1}
+T(n)_{\text{elim}}=\frac{2}{3}n^3-\frac{1}{2}n^2-\frac{1}{6}n\\\\
+T(n)_{\text{for}}=n^2-n\\
+T(n)_{\text{back}}=n^2\\
+T(n)=\frac{2}{3}n^3+\frac{3}{2}n^2-\frac{7}{6}n
+\end{lgathered}
+$$
+
+---
+### PLU factorization
+- extend LU factorization to general nonsingular matrices while improving numerical stability
+
+---
+### PLU factorization formula
+$$
+\begin{lgathered}
+A\vec x=\vec b\\
+p=\arg\max_{i\ge k}|a_{\text{ik}}|\\
+\forall a\in A:\langle R_k\rangle\iff\langle R_p\rangle\\
+\forall m\in L:\langle R_k\rangle\iff\langle R_p\rangle\\
+m_{\text{ij}}=\frac{a_{\text{ij}}}{a_{\text{jj}}}\\
+\langle R_i\rangle\implies\langle R_i\rangle-m_{\text{ij}}\langle R_j\rangle\\
+A\vec x=\vec b\rightarrow PA=LU\\
+L^{(1)}=I\\
+U^{(1)}=A\\
+m_{\text{ik}}=\frac{u_{\text{ik}}}{u_{\text{kk}}}\\
+L_{\text{ik}}=m_{\text{ik}}\\
+U_{i}\leftarrow U_i-m_{\text{ik}}U_k\\
+L\vec y=P\vec b\implies y_i=\frac{\sum_{j=1}^{n}p_{\text{ij}}b_i-\sum_{j=1}^{i-1}m_{\text{ij}}y_j}{m_{\text{jj}}}\\
+U\vec x=\vec y\impliedby x_i=\frac{y_i-\sum_{j=i+1}^nu_{\text{ij}}x_j}{u_{\text{jj}}}\\
 \end{lgathered}
 $$
 
@@ -337,7 +354,7 @@ $$
 
 ---
 ### well-conditioned
-- small input error produce comparably small solution error
+- small perturbation of input equal small solution error
 
 ---
 ### well-conditioned formula
@@ -350,7 +367,7 @@ $$
 
 ---
 ### ill-conditioned
-- small input error can produce large solution error
+- small perturbation of input equal large solution error
 
 ---
 ### ill-conditioned formula
@@ -358,135 +375,6 @@ $$
 \begin{lgathered}
 \text{cond}(A)\gg1\\
 A=\text{coefficient matrix}
-\end{lgathered}
-$$
-
----
-### swamping
-- if exponentially large multiplier then small number subtraction with exponentially large number lose the numerical information of small number
-
----
-### swamping formula
-$$
-\begin{lgathered}
-\exists i,k>j:|a_{\text{ik}}|\lesssim\frac{1}{2}\epsilon_{\text{mach}}|m_{\text{ij}}a_{\text{jk}}|\implies a_{\text{ik}}-m_{\text{ij}}a_{\text{jk}}\approx-m_{\text{ij}}a_{\text{jk}}\\
-i=\text{row index}\\
-k=\text{pivot index}\\
-j=\text{column index}\\
-a=\text{entry}\\
-\epsilon_{\text{mach}}=\text{machine precision}\\
-m=\text{multiplier}
-\end{lgathered}
-$$
-
----
-### partial pivoting
-- type III row operation with maximum entry along column
-
----
-### partial pivoting formula
-$$
-\begin{lgathered}
-p=\arg\max_{i\ge k}|a_{\text{ik}}|\\
-\langle R_k\rangle\iff\langle R_p\rangle\\
-\forall i>k:|m_{\text{ik}}|\le1\\
-p=\text{max index}\\
-i=\text{row index}\\
-k=\text{pivot index}\\
-R=\text{row}
-\end{lgathered}
-$$
-
----
-### scaled partial pivoting
-- type III row operation with maximum scaled ratio along column
-
----
-### scaled partial pivoting formula
-$$
-\begin{lgathered}
-s_i=\max\limits_j|a_{\text{ij}}|\\
-r_i=\frac{|a_{\text{ik}}|}{s_i}\\
-p=\arg\max_{i\ge k}r_i\\
-\langle R_k\rangle\iff\langle R_p\rangle\\
-\forall i>k:|m_{\text{ik}}|\le1\\
-p=\text{max index}\\
-i=\text{row index}\\
-k=\text{pivot index}\\
-R=\text{row}
-\end{lgathered}
-$$
-
----
-### permutation matrix
-- type III row operation(s) with identity matrix
-
----
-### permutation matrix formula
-$$
-\begin{lgathered}
-P=\begin{bmatrix}p_{\text{ij}}\end{bmatrix}\in\mathbb R^{n\times n}\\
-\forall i,j:p_{\text{ij}}\in\set{0,1}\\
-\forall i:\sum_{j=1}^np_{\text{ij}}=1\\
-\forall j:\sum_{i=1}^np_{\text{ij}}=1\\
-\end{lgathered}
-$$
-
----
-### permutation matrix property
-- permutation matrix multiplication with coefficient matrix equal type III row operation(s)
-
----
-### permutation matrix property formula
-$$
-\begin{lgathered}
-P^T=P^{-1}\\
-PP^T=P^TP=I\\
-P=P_rP_{r-1}\dots P_2P_1\\
-\det(PA)=(-1)^r\det(A)
-\end{lgathered}
-$$
-
----
-### PA=LU factorization
-- perform gaussian elimination with partial pivoting
-- put multiplier into lower triangular matrix
-- put swap into permutation matrix
-- swap both permutation matrix and multiplier of lower triangular matrix
-- put eliminated matrix into upper triangular matrix
-- setup matrix equation
-- solve first system of equations with forward substitution
-- solve second system of equations with back substitution
-
----
-### PA=LU factorization formula
-$$
-\begin{lgathered}
-A\vec x=\vec b\\
-p=\arg\max_{i\ge k}|a_{\text{ik}}|\\
-\forall a\in A:\langle R_k\rangle\iff\langle R_p\rangle\\
-\forall m\in L:\langle R_k\rangle\iff\langle R_p\rangle\\
-m_{\text{ij}}=\frac{a_{\text{ij}}}{a_{\text{jj}}}\\
-\langle R_i\rangle\implies\langle R_i\rangle-m_{\text{ij}}\langle R_j\rangle\\
-L=I_n\implies L=\begin{bmatrix}
-1&0&0&\cdots&0\\
-m_{21}&1&0&\cdots&0\\
-m_{31}&m_{32}&1&\cdots&0\\
-m_{41}&m_{42}&m_{43}&\ddots&\vdots\\
-\vdots&\vdots&\vdots&\ddots&0\\
-m_{n1}&m_{n2}&m_{n3}&\cdots&1
-\end{bmatrix}\\
-U=A\implies U=\begin{bmatrix}
-u_{11}&u_{12}&u_{13}&\cdots&u_{1n}\\
-0&u_{22}&u_{23}&\cdots&u_{2n}\\
-0&0&u_{33}&\cdots&u_{3n}\\
-0&0&0&\ddots&\vdots\\
-\vdots&\vdots&\vdots&\ddots&u_{n-1,n}\\
-0&0&0&\cdots&u_{\text{nn}}
-\end{bmatrix}\\
-PA=LU\\
-L\vec y=P\vec b\implies y_i=\frac{\sum_{j=1}^{n}p_{\text{ij}}b_i-\sum_{j=1}^{i-1}m_{\text{ij}}y_j}{m_{\text{jj}}}\\
-U\vec x=\vec y\impliedby x_i=\frac{y_i-\sum_{j=i+1}^nu_{\text{ij}}x_j}{u_{\text{jj}}}\\
 \end{lgathered}
 $$
 
